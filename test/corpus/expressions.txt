@@ -131,3 +131,27 @@ fn f() { let a = <0xFF, 1_000, 2.5e3, 'x', '\n', true, "a\n{b}"> }
       (boolean)
       (string
         (escape)))))
+
+==================
+Number suffixes and bases
+==================
+
+fn f() { let a = <5u8, 0b1010_0101, 0o17u16, 0xFFusize, 0x1f32, 3f32, 1.5f64, 1e3f32> }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters)
+    (block
+      (binding
+        (identifier))
+      (integer)
+      (integer)
+      (integer)
+      (integer)
+      (integer)
+      (float)
+      (float)
+      (float))))
