@@ -1,0 +1,130 @@
+==================
+Dynamic arrays
+==================
+
+fn main() { let v i32<> = <1, 2>; v.<0> = v.<(a > b)> }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters)
+    (block
+      (binding
+        (identifier)
+        (type
+          (identifier)
+          (angles)))
+      (integer)
+      (integer)
+      (identifier)
+      (index
+        (integer))
+      (identifier)
+      (index
+        (parentheses
+          (identifier)
+          (identifier))))))
+
+==================
+Match
+==================
+
+fn f(s Shape) { match s { Shape::none -> 0, _ -> { return } } }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (identifier))))
+    (block
+      (identifier)
+      (block
+        (path
+          (qualifier
+            (identifier))
+          (identifier))
+        (integer)
+        (block)))))
+
+==================
+Manual memory
+==================
+
+fn f() { unsafe { let p = alloc i32<4>; let p.<0> = 1; free p } }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters)
+    (block
+      (block
+        (binding
+          (identifier))
+        (identifier)
+        (integer)
+        (binding
+          (identifier))
+        (index
+          (integer))
+        (integer)
+        (memory_action
+          (identifier))))))
+
+==================
+Casts
+==================
+
+fn f() { let a = b as raw ^u8; let c = d as u64 % 2 }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters)
+    (block
+      (binding
+        (identifier))
+      (identifier)
+      (cast
+        (raw_pointer)
+        (identifier))
+      (binding
+        (identifier))
+      (identifier)
+      (cast
+        (identifier))
+      (integer))))
+
+==================
+Literals
+==================
+
+fn f() { let a = <0xFF, 1_000, 2.5e3, 'x', '\n', true, "a\n{b}"> }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters)
+    (block
+      (binding
+        (identifier))
+      (integer)
+      (integer)
+      (float)
+      (character)
+      (character)
+      (boolean)
+      (string
+        (escape)))))

@@ -1,0 +1,33 @@
+use std/math { sqrt }
+// <- keyword
+//  ^ module
+//             ^ function
+
+struct Point { x f32, name str }
+// <- keyword
+//     ^ type
+//             ^ property
+//               ^ type.builtin
+
+fn each(items i32<>, f fn(i32)) {
+// <- keyword
+// ^ function
+//      ^ variable.parameter
+//            ^ type.builtin
+//                     ^ keyword
+    let limit = 1
+    // <- keyword
+    //  ^ variable
+    //          ^ number
+    each(items, x |-> f(x))
+    // <- function
+    //            ^ operator
+    let text = "a{limit}" /* a /* b */ c */
+    //         ^ string
+    //                    ^ comment
+    //                                 ^ comment
+    self.name = LIMIT
+    // <- variable.builtin
+    //   ^ property
+    //          ^ constant
+}

@@ -1,0 +1,50 @@
+==================
+Imports
+==================
+
+mod main
+
+use std/math { sqrt }
+use { lexer/token { Token }, parser/token as ptoken }
+
+---
+
+(source_file
+  (module_line
+    (module_path
+      (identifier)))
+  (use_line
+    (imported
+      (module_path
+        (identifier)
+        (identifier))
+      (identifier)))
+  (use_line
+    (imported
+      (module_path
+        (identifier)
+        (identifier))
+      (identifier))
+    (imported
+      (module_path
+        (identifier)
+        (identifier))
+      (identifier))))
+
+==================
+Nested comments
+==================
+
+// line
+/* one /* two */ still one */
+fn main() { }
+
+---
+
+(source_file
+  (line_comment)
+  (block_comment)
+  (function
+    (identifier)
+    (parameters)
+    (block)))

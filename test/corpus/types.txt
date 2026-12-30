@@ -1,0 +1,152 @@
+==================
+Struct
+==================
+
+struct Point { pub x f32, y ?^Item }
+
+---
+
+(source_file
+  (struct
+    (identifier)
+    (fields
+      (field
+        (identifier)
+        (type
+          (identifier)))
+      (field
+        (identifier)
+        (type
+          (type
+            (type
+              (identifier))))))))
+
+==================
+Enum
+==================
+
+enum Shape { circle(f32), square { side f32 }, none }
+
+---
+
+(source_file
+  (enum
+    (identifier)
+    (variant
+      (identifier)
+      (type
+        (identifier)))
+    (variant
+      (identifier)
+      (fields
+        (field
+          (identifier)
+          (type
+            (identifier)))))
+    (variant
+      (identifier))))
+
+==================
+Second name
+==================
+
+type Steps = fn<>(i32) i32
+
+---
+
+(source_file
+  (second_name
+    (identifier)
+    (type
+      (angles)
+      (type_list
+        (type
+          (identifier)))
+      (type
+        (identifier)))))
+
+==================
+Function types
+==================
+
+struct Button { a fn(), b ?fn(str) str, c raw fn(key i32), d fn[4](own str) i32<> }
+
+---
+
+(source_file
+  (struct
+    (identifier)
+    (fields
+      (field
+        (identifier)
+        (type
+          (type_list)))
+      (field
+        (identifier)
+        (type
+          (type
+            (type_list
+              (type
+                (identifier)))
+            (type
+              (identifier)))))
+      (field
+        (identifier)
+        (type
+          (raw_function)
+          (type_list
+            (identifier)
+            (type
+              (identifier)))))
+      (field
+        (identifier)
+        (type
+          (brackets
+            (integer))
+          (type_list
+            (type
+              (identifier)))
+          (type
+            (identifier)
+            (angles)))))))
+
+==================
+Operators and methods
+==================
+
+apply Vec2 {
+    pub fn len(self Vec2) f32 { self.x }
+    operator +(a Vec2, b Vec2) Vec2 { a }
+}
+
+---
+
+(source_file
+  (apply
+    (identifier)
+    (function
+      (identifier)
+      (parameters
+        (parameter
+          (type
+            (identifier))))
+      (type
+        (identifier))
+      (block
+        (member
+          (identifier))))
+    (operator
+      (symbol)
+      (parameters
+        (parameter
+          (identifier)
+          (type
+            (identifier)))
+        (parameter
+          (identifier)
+          (type
+            (identifier))))
+      (type
+        (identifier))
+      (block
+        (identifier)))))

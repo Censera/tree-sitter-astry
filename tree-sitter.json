@@ -1,0 +1,22 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "astry",
+      "camelcase": "Astry",
+      "title": "Astry",
+      "scope": "source.astry",
+      "path": ".",
+      "file-types": ["ay"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^(astry|ay)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.3",
+    "license": "Apache-2.0",
+    "description": "Astry grammar for Tree-sitter",
+    "authors": [{ "name": "Censera" }],
+    "links": { "repository": "https://github.com/Censera/tree-sitter-astry" }
+  }
+}

@@ -1,0 +1,148 @@
+==================
+Function
+==================
+
+fn add(a i32, b own str) i32 {
+    a + 2
+}
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (identifier)))
+      (parameter
+        (identifier)
+        (type
+          (identifier))))
+    (type
+      (identifier))
+    (block
+      (identifier)
+      (integer))))
+
+==================
+Conditions
+==================
+
+fn half(n i32) i32 require { n > 0 } ensure { result > 0 } { n / 2 }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (identifier))))
+    (type
+      (identifier))
+    (condition
+      (block
+        (identifier)
+        (integer)))
+    (condition
+      (block
+        (identifier)
+        (integer)))
+    (block
+      (identifier)
+      (integer))))
+
+==================
+Source of a pointer
+==================
+
+fn pick(a ^Item, b ^Item) ^str from a { &a^.name }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (type
+            (identifier))))
+      (parameter
+        (identifier)
+        (type
+          (type
+            (identifier)))))
+    (type
+      (type
+        (identifier)))
+    (sources
+      (identifier))
+    (block
+      (identifier)
+      (member
+        (identifier)))))
+
+==================
+C function
+==================
+
+![name("abs")]
+ext fn positive(n i32) i32
+
+---
+
+(source_file
+  (attributes
+    (attribute
+      (identifier)
+      (parentheses
+        (string))))
+  (function
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (identifier))))
+    (type
+      (identifier))))
+
+==================
+Lambdas
+==================
+
+fn main() {
+    let f = (x i32) |-> x + 1;
+    each(items, x |-> { print(x) })
+}
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters)
+    (block
+      (binding
+        (identifier))
+      (parentheses
+        (identifier)
+        (identifier))
+      (identifier)
+      (integer)
+      (call
+        (identifier)
+        (parentheses
+          (identifier)
+          (identifier)
+          (block
+            (call
+              (identifier)
+              (parentheses
+                (identifier)))))))))
