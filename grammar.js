@@ -151,9 +151,10 @@ module.exports = grammar({
       $.boolean,
       $._visibility,
       $.memory_action,
+      $.allocation,
       $.raw_pointer,
       'return', 'if', 'else', 'loop', 'while', 'break', 'continue', 'match',
-      'wrap', 'saturate', 'checked', 'trusted', 'unsafe', 'alloc', 'own', 'None',
+      'wrap', 'saturate', 'checked', 'trusted', 'unsafe', 'own', 'None',
       'and', 'or', 'xor', 'not', 'AND', 'OR', 'XOR', 'NOT', 'SHL', 'SHR',
       'self', '_',
       '..=', '..', '->', '|->', '&&', '||', '|', '~~', '=', '+=', '-=', '*=', '/=', '%=',
@@ -175,6 +176,8 @@ module.exports = grammar({
       choice('free', 'resize'),
       choice($.identifier, 'self', 'None'),
     )),
+
+    allocation: $ => prec.right(seq('alloc', $.type)),
 
     raw_pointer: _ => prec(2, seq('raw', '^')),
 

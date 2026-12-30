@@ -30,4 +30,8 @@ fn each(items i32<>, f fn(i32)) {
     // <- variable.builtin
     //   ^ property
     //          ^ constant
+    let p = unsafe { alloc i32<limit> }
+    //               ^ keyword
+    //                     ^ type.builtin
+    //                         ^ variable
 }

@@ -69,8 +69,11 @@ fn f() { unsafe { let p = alloc i32<4>; let p.<0> = 1; free p } }
       (block
         (binding
           (identifier))
-        (identifier)
-        (integer)
+        (allocation
+          (type
+            (identifier)
+            (angles
+              (integer))))
         (binding
           (identifier))
         (index

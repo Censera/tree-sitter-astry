@@ -1629,6 +1629,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "allocation"
+        },
+        {
+          "type": "SYMBOL",
           "name": "raw_pointer"
         },
         {
@@ -1682,10 +1686,6 @@
         {
           "type": "STRING",
           "value": "unsafe"
-        },
-        {
-          "type": "STRING",
-          "value": "alloc"
         },
         {
           "type": "STRING",
@@ -2010,6 +2010,23 @@
                 "value": "None"
               }
             ]
+          }
+        ]
+      }
+    },
+    "allocation": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "alloc"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "type"
           }
         ]
       }
