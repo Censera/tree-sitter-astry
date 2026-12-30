@@ -1629,6 +1629,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "reordering"
+        },
+        {
+          "type": "SYMBOL",
           "name": "allocation"
         },
         {
@@ -2014,6 +2018,23 @@
         ]
       }
     },
+    "reordering": {
+      "type": "PREC",
+      "value": 2,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "reorder"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "block"
+          }
+        ]
+      }
+    },
     "allocation": {
       "type": "PREC_RIGHT",
       "value": 0,
@@ -2223,6 +2244,10 @@
               {
                 "type": "STRING",
                 "value": "raw"
+              },
+              {
+                "type": "STRING",
+                "value": "reorder"
               }
             ]
           },

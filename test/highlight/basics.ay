@@ -34,4 +34,7 @@ fn each(items i32<>, f fn(i32)) {
     //               ^ keyword
     //                     ^ type.builtin
     //                         ^ variable
+    reorder { reorder + limit }
+    // <- keyword
+    //        ^ variable
 }

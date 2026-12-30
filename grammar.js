@@ -151,6 +151,7 @@ module.exports = grammar({
       $.boolean,
       $._visibility,
       $.memory_action,
+      $.reordering,
       $.allocation,
       $.raw_pointer,
       'return', 'if', 'else', 'loop', 'while', 'break', 'continue', 'match',
@@ -177,6 +178,8 @@ module.exports = grammar({
       choice($.identifier, 'self', 'None'),
     )),
 
+    reordering: $ => prec(2, seq('reorder', $.block)),
+
     allocation: $ => prec.right(seq('alloc', $.type)),
 
     raw_pointer: _ => prec(2, seq('raw', '^')),
@@ -198,7 +201,7 @@ module.exports = grammar({
       $.parentheses,
     )),
 
-    _name: $ => choice($.identifier, alias(choice('free', 'resize', 'raw'), $.identifier)),
+    _name: $ => choice($.identifier, alias(choice('free', 'resize', 'raw', 'reorder'), $.identifier)),
 
     member: $ => prec.right(seq('.', choice(field('name', $._name), $.call))),
 
