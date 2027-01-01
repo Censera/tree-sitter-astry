@@ -41,7 +41,7 @@ module.exports = grammar({
     module_path: $ => prec.right(seq($.identifier, repeat(seq('/', $.identifier)))),
 
     function: $ => prec.right(seq(
-      optional('ext'),
+      optional(choice('ext', 'out')),
       'fn',
       field('name', $.identifier),
       $.parameters,

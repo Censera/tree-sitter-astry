@@ -1,6 +1,6 @@
 # tree-sitter-astry
 
-[Tree-sitter](https://tree-sitter.github.io) grammar for [Astry](https://github.com/Censera/astry), for syntax highlighting in editors. It covers the language of Astry `v0.1.3`.
+[Tree-sitter](https://tree-sitter.github.io) grammar for [Astry](https://github.com/Censera/astry), for syntax highlighting in editors. It covers the language of Astry `v0.1.5`.
 
 | Path | Content |
 | --- | --- |

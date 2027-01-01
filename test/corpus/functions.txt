@@ -114,6 +114,34 @@ ext fn positive(n i32) i32
       (identifier))))
 
 ==================
+Functions for C
+==================
+
+out fn on_key(key i32) { }
+fn main() { let out = 1 out += 1 }
+
+---
+
+(source_file
+  (function
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)
+        (type
+          (identifier))))
+    (block))
+  (function
+    (identifier)
+    (parameters)
+    (block
+      (binding
+        (identifier))
+      (integer)
+      (identifier)
+      (integer))))
+
+==================
 Lambdas
 ==================
 

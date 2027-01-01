@@ -353,8 +353,17 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "STRING",
-                "value": "ext"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "ext"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "out"
+                  }
+                ]
               },
               {
                 "type": "BLANK"
